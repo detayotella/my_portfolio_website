@@ -1,10 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 
-/**
- * A screenshot framed as a small repo window: traffic-light dots + a mono URL bar,
- * matching the TerminalCard chrome so the two read as one family.
- */
 interface Props {
   src: ImageMetadata;
   alt: string;
@@ -16,22 +12,90 @@ interface Props {
 const { src, alt, url, eager = false, class: className = '' } = Astro.props;
 ---
 
-<figure class:list={['overflow-hidden rounded-lg border border-line bg-paper', className]}>
-  <div class="flex items-center gap-2 border-b border-line px-4 py-2.5">
-    <span class="size-2 rounded-full bg-line-strong" aria-hidden="true"></span>
-    <span class="size-2 rounded-full bg-line-strong" aria-hidden="true"></span>
-    <span class="size-2 rounded-full bg-accent/60" aria-hidden="true"></span>
-    <span class="ml-2 truncate font-mono text-[10.5px] text-ink-3">{url}</span>
+<figure class:list={['shot-frame', className]}>
+  <div class="shot-bar">
+    <span class="shot-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    <span class="shot-url">{url}</span>
   </div>
   <Image
     src={src}
     alt={alt}
     widths={[640, 960, 1280]}
-    sizes="(min-width: 768px) 33vw, 100vw"
+    sizes="(min-width: 1024px) 560px, 100vw"
     loading={eager ? 'eager' : 'lazy'}
     decoding="async"
     format="webp"
-    quality={80}
-    class="h-auto w-full"
+    quality={82}
+    class="shot-img"
   />
 </figure>
+
+<style>
+  .shot-frame {
+    --shot-bg: var(--surface);
+    --shot-ink: var(--ink-3);
+    --shot-rule: var(--rule);
+    --shot-dot: var(--rule-strong);
+
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid var(--shot-rule);
+    border-radius: 16px;
+    background: var(--shot-bg);
+  }
+
+  .shot-frame.inverse {
+    --shot-bg: #0d121e;
+    --shot-ink: rgba(246, 242, 232, 0.72);
+    --shot-rule: rgba(246, 242, 232, 0.18);
+    --shot-dot: rgba(246, 242, 232, 0.34);
+  }
+
+  .shot-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 36px;
+    padding: 0 14px;
+    border-bottom: 1px solid var(--shot-rule);
+  }
+
+  .shot-dots {
+    display: inline-flex;
+    gap: 5px;
+    flex: none;
+  }
+
+  .shot-dots i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--shot-dot);
+  }
+
+  .shot-dots i:first-child {
+    background: var(--accent);
+  }
+
+  .shot-url {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--shot-ink);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .shot-browser {
+    background: #ffffff;
+  }
+
+  .shot-frame :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

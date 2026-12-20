@@ -1,32 +1,134 @@
 ---
 import SectionHeading from './SectionHeading.astro';
-import Tag from './Tag.astro';
 import { skillGroups } from '../data/skills';
 ---
 
-<section id="skills" class="mx-auto w-full max-w-5xl px-6 py-20">
-  <SectionHeading title="Technical Skills" />
+<section id="skills" class="section skills">
+  <div class="wrap">
+    <SectionHeading
+      kicker="03 — Capabilities"
+      note="The stack I use to take an idea from notebook to production. The tools matter; knowing what to do with them matters more."
+    >
+      Tools change. <em>Thinking scales.</em>
+    </SectionHeading>
 
-  <div data-reveal-group class="grid gap-x-12 gap-y-10 md:grid-cols-2">
-    {
-      skillGroups.map((group) => (
-        <div data-reveal-child>
-          <h3 class="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-3">
-            {group.label}
-          </h3>
-          <div class="mt-3.5 flex flex-wrap gap-1.5">
-            {group.items.map((item) => (
-              <Tag label={item} />
-            ))}
+    <div class="skill-board">
+      {
+        skillGroups.map((group, i) => (
+          <div class="skill-row">
+            <span class="skill-row__num" aria-hidden="true">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <div class="skill-row__head">
+              <h3>{group.label}</h3>
+              {group.note && <p>{group.note}</p>}
+            </div>
+            <div class="skill-row__items">
+              {group.items.map((item) => (
+                <span class="skill-chip">{item}</span>
+              ))}
+            </div>
           </div>
-          {group.note && (
-            <p class="mt-3 font-mono text-[11px] text-ink-3" aria-hidden="true">
-              {'// '}
-              {group.note}
-            </p>
-          )}
-        </div>
-      ))
-    }
+        ))
+      }
+    </div>
   </div>
 </section>
+
+<style>
+  .skill-board {
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .skill-row {
+    display: grid;
+    grid-template-columns: 48px minmax(190px, 0.82fr) minmax(0, 2.1fr);
+    gap: clamp(16px, 3vw, 48px);
+    align-items: start;
+    padding: 28px 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .skill-row__num {
+    padding-top: 2px;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.08em;
+  }
+
+  .skill-row__head h3 {
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .skill-row__head p {
+    max-width: 30ch;
+    margin-top: 8px;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.65;
+    letter-spacing: 0.01em;
+  }
+
+  .skill-row__items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    padding-top: 0;
+  }
+
+  .skill-chip {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 9px;
+    color: var(--ink);
+    font-size: 16.5px;
+    font-weight: 550;
+    line-height: 1.5;
+    letter-spacing: -0.012em;
+  }
+
+  .skill-chip::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex: none;
+    background: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  @media (max-width: 900px) {
+    .skill-row {
+      grid-template-columns: 34px minmax(0, 1fr);
+      row-gap: 16px;
+      padding: 24px 0;
+    }
+
+    .skill-row__items {
+      grid-column: 2;
+    }
+
+    .skill-row__head p {
+      max-width: 48ch;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .skill-row__items {
+      gap: 8px 18px;
+    }
+
+    .skill-chip {
+      font-size: 15.5px;
+    }
+  }
+</style>

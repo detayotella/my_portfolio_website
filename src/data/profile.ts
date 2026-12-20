@@ -29,10 +29,9 @@ export const site = {
 } as const;
 
 export const nav = [
-  { href: '/#about', label: 'about' },
-  { href: '/#projects', label: 'projects' },
-  { href: '/#research', label: 'research' },
-  { href: '/#experience', label: 'experience' },
-  { href: '/#writing', label: 'writing' },
-  { href: '/#contact', label: 'contact' },
+  { href: '/#projects', label: 'Work' },
+  { href: '/#about', label: 'About' },
+  { href: '/#research', label: 'Research' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#writing', label: 'Writing' },
 ] as const;

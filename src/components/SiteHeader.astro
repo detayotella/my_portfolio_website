@@ -3,179 +3,311 @@ import ThemeToggle from './ThemeToggle.astro';
 import { nav } from '../data/profile';
 ---
 
-<!--
-  Two nav states, one element:
-  - inline (top of page): transparent, blends into the hero
-  - detached (after scroll): floating glass capsule island, content scrolls beneath it
--->
-<header id="site-header" class="fixed inset-x-0 top-0 z-40 pt-3 sm:pt-4">
-  <div class="mx-auto w-full max-w-5xl px-4 sm:px-6">
-    <div
-      id="header-shell"
-      class="flex h-14 items-center justify-between rounded-xl border border-transparent px-3 transition-all duration-300 ease-out sm:px-4"
-    >
-      <a
-        href="/"
-        aria-label="Adetayo Tella, home"
-        class="rounded font-display text-[15px] font-semibold tracking-tight text-ink transition-transform duration-150 ease-out active:scale-[0.97]"
-      >
-        adetayo<span class="text-accent-text">.</span>tella<span class="cursor-blink text-accent">_</span>
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a href="/" class="brand" aria-label="Adetayo Tella, home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="32" height="32">
+          <rect width="32" height="32" rx="9" fill="#1f3cff"></rect>
+          <path
+            d="M16 6.5v19M8 11.2l16 9.6M24 11.2 8 20.8"
+            fill="none"
+            stroke="var(--lime)"
+            stroke-width="2.4"
+            stroke-linecap="round"></path>
+          <circle cx="16" cy="16" r="2.6" fill="#ffffff"></circle>
+        </svg>
+      </span>
+      <span class="brand-text">Adetayo Tella</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary">
+      {
+        nav.map((item) => (
+          <a href={item.href} class="nav-link">
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="header-actions">
+      <ThemeToggle />
+      <a href="/#contact" class="btn btn--solid header-cta">
+        Let's talk
+        <span class="arrow" aria-hidden="true">↗</span>
       </a>
-
-      <nav class="hidden items-center gap-1 md:flex" aria-label="Primary">
-        {
-          nav.map((item) => (
-      <a
-        href={item.href}
-        data-spy
-        class="aria-current:bg-ink/10 aria-current:text-ink rounded-md px-3 py-2 text-sm text-ink-2 transition-colors duration-150 ease-out hover:bg-ink/[0.04] hover:text-ink"
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        aria-label="Open menu"
       >
-              {item.label}
-            </a>
-          ))
-        }
-        <span class="mx-1.5 h-5 w-px bg-line-strong" aria-hidden="true" />
-        <ThemeToggle />
-      </nav>
-
-      <div class="flex items-center gap-2 md:hidden">
-        <ThemeToggle />
-        <button
-          id="menu-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="mobile-nav"
-          aria-label="Open menu"
-          class="grid size-10 place-items-center rounded-lg text-ink-2 transition-all duration-150 ease-out hover:bg-ink/[0.05] hover:text-ink active:scale-[0.95]"
-        >
-          <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"></path>
-          </svg>
-        </button>
-      </div>
+        <span aria-hidden="true"></span>
+        <span aria-hidden="true"></span>
+      </button>
     </div>
+  </div>
 
-    <div id="mobile-nav" hidden class="glass mt-2 rounded-xl p-2 md:hidden">
-      <nav class="flex flex-col" aria-label="Mobile">
-        {
-          nav.map((item) => (
-            <a
-              href={item.href}
-              class="rounded-lg px-3 py-3 text-sm text-ink-2 transition-colors duration-150 ease-out hover:bg-ink/[0.04] hover:text-ink active:bg-ink/[0.07]"
-            >
-              {item.label}
-            </a>
-          ))
-        }
-      </nav>
-    </div>
+  <div id="mobile-nav" class="mobile-nav" hidden>
+    <nav class="wrap mobile-nav__inner" aria-label="Mobile">
+      {
+        nav.map((item, i) => (
+          <a href={item.href} class="mobile-link">
+            <span>{item.label}</span>
+            <span class="mobile-link__num" aria-hidden="true">
+              0{i + 1}
+            </span>
+          </a>
+        ))
+      }
+      <a href="/#contact" class="mobile-link mobile-link--cta">
+        <span>Let's talk</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
   </div>
 </header>
 
 <style>
-  /* menu panel: soft overshoot on open, fast on close (asymmetric timing) */
-  #mobile-nav {
-    transform-origin: top;
-    transform: scaleY(1);
-    opacity: 1;
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    background: var(--bg);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    backdrop-filter: blur(16px) saturate(140%);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 76px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    flex: none;
+    border-radius: 8px;
+  }
+
+  .brand-mark {
+    display: block;
+    width: 32px;
+    height: 32px;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .brand:hover .brand-mark {
+    transform: rotate(90deg);
+  }
+
+  .brand-text {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.5vw, 36px);
+  }
+
+  .nav-link {
+    position: relative;
+    padding: 8px 0;
+    color: var(--ink-2);
+    font-size: 14.5px;
+    font-weight: 550;
+    line-height: 1;
+    transition: color 0.2s ease;
+  }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1px;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .nav-link:hover {
+    color: var(--ink);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: none;
+  }
+
+  .header-cta {
+    min-height: 42px;
+    padding-inline: 18px;
+    font-size: 14px;
+  }
+
+  .menu-toggle {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid var(--rule-strong);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
     transition:
-      transform 0.4s cubic-bezier(0.34, 1.35, 0.64, 1),
-      opacity 0.22s ease-out;
+      border-color 0.2s ease,
+      background-color 0.2s ease;
   }
-  #mobile-nav[data-state='opening'] {
-    transform: scaleY(0.92);
-    opacity: 0;
+
+  .menu-toggle span {
+    display: block;
+    width: 16px;
+    height: 2px;
+    background: var(--ink);
+    transition: transform 0.25s ease;
   }
-  #mobile-nav[data-state='closing'] {
-    transform: scaleY(0.92);
-    opacity: 0;
-    transition:
-      transform 0.16s ease-out,
-      opacity 0.16s ease-out;
+
+  .menu-toggle[aria-expanded="true"] {
+    background: var(--ink);
+    border-color: var(--ink);
   }
-  @media (prefers-reduced-motion: reduce) {
-    #mobile-nav,
-    #mobile-nav[data-state='opening'],
-    #mobile-nav[data-state='closing'] {
-      transform: none;
-      opacity: 1;
-      transition: none;
+
+  .menu-toggle[aria-expanded="true"] span {
+    background: var(--bg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+
+  .mobile-nav {
+    border-top: 1px solid var(--rule);
+    background: var(--bg);
+  }
+
+  .mobile-nav[hidden] {
+    display: none;
+  }
+
+  .mobile-nav__inner {
+    display: flex;
+    flex-direction: column;
+    padding-block: 10px 22px;
+  }
+
+  .mobile-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--rule);
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+  }
+
+  .mobile-link__num {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink-3);
+  }
+
+  .mobile-link--cta {
+    margin-top: 14px;
+    padding: 15px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+
+  @media (max-width: 940px) {
+    .site-nav {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .header-cta {
+      display: none;
+    }
+
+    .header-inner {
+      min-height: 68px;
+      gap: 12px;
     }
   }
 </style>
 
 <script is:inline>
-  // Idempotent init, called on first load and again from Base's astro:page-load
-  // listener so the header rebinds after client-side navigations.
-  window.__initHeader = function () {
-    const header = document.getElementById('site-header');
-    const shell = document.getElementById('header-shell');
+  (() => {
     const btn = document.getElementById('menu-toggle');
     const panel = document.getElementById('mobile-nav');
-    if (!header || !shell || !btn || !panel) return;
+    if (!btn || !panel) return;
 
-    // detach the capsule and switch on the glass treatment once the page scrolls
-    const setDetached = (detached) => {
-      shell.classList.toggle('glass', detached);
-      shell.classList.toggle('border-line', detached);
-      shell.classList.toggle('shadow-[var(--shadow-card)]', detached);
-      header.classList.toggle('pb-3', detached);
+    const setOpen = (open) => {
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      panel.toggleAttribute('hidden', !open);
     };
 
-    // one-pixel sentinel at the top of the document: when it leaves the viewport,
-    // the page has scrolled past the top. IntersectionObserver instead of a
-    // scroll listener, per the motion rules.
-    let sentinel = document.getElementById('header-sentinel');
-    if (!sentinel) {
-      sentinel = document.createElement('div');
-      sentinel.id = 'header-sentinel';
-      sentinel.style.height = '1px';
-      document.body.prepend(sentinel);
-    }
-    if (window.__headerIO) window.__headerIO.disconnect();
-    window.__headerIO = new IntersectionObserver(
-      ([entry]) => setDetached(!entry.isIntersecting),
-      { threshold: 0 }
-    );
-    window.__headerIO.observe(sentinel);
-    // apply the correct state synchronously so client-side navigations don't flicker
-    setDetached(window.scrollY > 12);
+    btn.addEventListener('click', () => setOpen(panel.hasAttribute('hidden')));
+    panel.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
 
-    let closeTimer;
-
-    btn.onclick = () => {
-      window.clearTimeout(closeTimer);
-
-      if (panel.hasAttribute('hidden')) {
-        panel.removeAttribute('hidden');
-        panel.setAttribute('data-state', 'opening');
-        // force a style flush so the closing start-state is committed before opening
-        void panel.getBoundingClientRect();
-        panel.removeAttribute('data-state');
-        btn.setAttribute('aria-expanded', 'true');
-        btn.setAttribute('aria-label', 'Close menu');
-        setDetached(true);
-      } else {
-        panel.setAttribute('data-state', 'closing');
-        btn.setAttribute('aria-expanded', 'false');
-        btn.setAttribute('aria-label', 'Open menu');
-        closeTimer = window.setTimeout(() => {
-          panel.setAttribute('hidden', '');
-          panel.removeAttribute('data-state');
-        }, 160);
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !panel.hasAttribute('hidden')) {
+        setOpen(false);
+        btn.focus();
       }
-    };
-
-    panel?.querySelectorAll('a').forEach((link) => {
-      link.onclick = () => {
-        window.clearTimeout(closeTimer);
-        panel.setAttribute('hidden', '');
-        panel.removeAttribute('data-state');
-        btn.setAttribute('aria-expanded', 'false');
-        btn.setAttribute('aria-label', 'Open menu');
-      };
     });
-  };
 
-  window.__initHeader();
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 940) setOpen(false);
+    });
+  })();
 </script>

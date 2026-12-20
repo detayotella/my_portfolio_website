@@ -2,95 +2,295 @@
 import { profile } from '../data/profile';
 ---
 
-<!-- the one closing CTA, on a dark ink panel: mailto is the only button-shaped
-     action here; GitHub/LinkedIn are quiet text links -->
-<section id="contact" class="mx-auto w-full max-w-5xl px-6 pb-24 pt-4">
-  <div
-    data-reveal
-    class="rounded-xl bg-ink px-6 py-12 shadow-[var(--shadow-card)] sm:px-10 sm:py-14"
-  >
-    <h2 class="font-display text-3xl font-semibold tracking-tight text-paper sm:text-4xl">
-      Have something in mind? Let's build it.
-    </h2>
-    <p class="mt-4 max-w-lg text-base leading-relaxed text-paper/70">
-      Internships, research questions, stubborn bugs, or an idea that needs a backend: email is
-      the fastest way to reach me, and I read everything.
-    </p>
+<section id="contact" class="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <div class="contact-panel">
+      <div class="contact-main">
+        <p class="eyebrow contact-kicker">
+          <span class="contact-kicker__bar" aria-hidden="true"></span>
+          07 — Contact
+        </p>
+        <h2 id="contact-title">
+          Have something in mind?
+          <em class="serif">Let's build it.</em>
+        </h2>
+        <p class="contact-lede">
+          Internships, research questions, stubborn bugs, or an idea that needs a backend: email
+          is the fastest way to reach me, and I read everything.
+        </p>
 
-    <div class="mt-8 flex flex-wrap items-center gap-4">
-      <a class="btn bg-paper text-ink hover:bg-accent hover:text-white dark:hover:bg-accent dark:hover:text-[#131110]" href={`mailto:${profile.email}`}>
-        Email me
-      </a>
+        <div class="contact-actions">
+          <a class="btn btn--lime" href={`mailto:${profile.email}`}>
+            Email me
+            <span class="arrow" aria-hidden="true">↗</span>
+          </a>
 
-      <span
-        id="email-copy"
-        class="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-md border border-paper/20 px-3 py-2 font-mono text-xs text-paper/80 transition-colors duration-150 ease-out hover:border-paper/50 hover:text-paper active:scale-[0.98]"
-        role="button"
-        tabindex="0"
-        data-email={profile.email}
-        title="Copy email address"
-      >
-        <span data-copy-label>{profile.email}</span>
-        <svg
-          data-copy-icon
-          class="size-3.5 opacity-60 transition-opacity duration-150 group-hover:opacity-100"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.5"
-          aria-hidden="true"
-        >
-          <rect x="9" y="9" width="13" height="13" rx="2"></rect>
-          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          <button
+            id="email-copy"
+            class="copy-btn"
+            type="button"
+            data-email={profile.email}
+            aria-label="Copy email address"
+          >
+            <span data-copy-label>{profile.email}</span>
+            <svg
+              data-copy-icon
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              aria-hidden="true"
+            >
+              <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+
+        <div class="contact-socials">
+          <a href={profile.github} target="_blank" rel="noopener noreferrer">
+            GitHub <span aria-hidden="true">↗</span>
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-art" aria-hidden="true">
+        <svg viewBox="0 0 220 220">
+          <circle cx="110" cy="110" r="92" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="1.5" stroke-dasharray="2 10" stroke-linecap="round"></circle>
+          <g stroke="#d9f24b" stroke-width="11" stroke-linecap="round">
+            <path d="M110 46v128"></path>
+            <path d="M46 110h128"></path>
+            <path d="M64.7 64.7l90.6 90.6"></path>
+            <path d="M155.3 64.7 64.7 155.3"></path>
+          </g>
+          <circle cx="110" cy="110" r="12" fill="#1f3cff" stroke="#ffffff" stroke-width="2.5"></circle>
         </svg>
-      </span>
-    </div>
-
-    <div class="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-      <a
-        href={profile.github}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-paper/60 underline decoration-paper/25 underline-offset-4 transition-colors duration-150 ease-out hover:text-paper"
-      >
-        GitHub ↗
-      </a>
-      <a
-        href={profile.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="text-paper/60 underline decoration-paper/25 underline-offset-4 transition-colors duration-150 ease-out hover:text-paper"
-      >
-        LinkedIn ↗
-      </a>
+        <p>Fig. 02 — say hello.</p>
+      </div>
     </div>
   </div>
 </section>
 
+<style>
+  .contact {
+    padding-block: clamp(28px, 4vw, 48px) clamp(48px, 6vw, 80px);
+    border-top: 1px solid var(--rule);
+  }
+
+  .contact-panel {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(170px, 20vw, 250px);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+    overflow: hidden;
+    padding: clamp(30px, 5.5vw, 76px);
+    border-radius: 34px;
+    background: var(--panel-bg);
+    color: var(--on-panel);
+    box-shadow: var(--shadow);
+  }
+
+  .contact-main {
+    position: relative;
+    z-index: 1;
+    min-width: 0;
+  }
+
+  .contact-kicker {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--on-panel-muted);
+  }
+
+  .contact-kicker__bar {
+    width: 22px;
+    height: 2px;
+    background: var(--panel-lime);
+  }
+
+  .contact-panel h2 {
+    margin-top: 20px;
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: clamp(2.55rem, 4.8vw, 4.5rem);
+    font-weight: 650;
+    line-height: 0.95;
+    letter-spacing: -0.048em;
+    text-wrap: balance;
+  }
+
+  .contact-panel h2 em {
+    display: block;
+    margin-top: 4px;
+    color: var(--panel-lime);
+    font-size: 1.1em;
+    line-height: 0.86;
+    letter-spacing: -0.015em;
+  }
+
+  .contact-lede {
+    max-width: 54ch;
+    margin-top: 24px;
+    color: var(--on-panel-muted);
+    font-size: clamp(1rem, 1.25vw, 1.12rem);
+    line-height: 1.68;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 0 18px;
+    border: 1px solid var(--panel-rule);
+    border-radius: 999px;
+    background: transparent;
+    color: #ffffff;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease,
+      background-color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .copy-btn:hover {
+    border-color: var(--panel-lime);
+    color: var(--panel-lime);
+  }
+
+  .copy-btn:active {
+    transform: scale(0.97);
+  }
+
+  .copy-btn.is-copied {
+    border-color: var(--panel-lime);
+    background: var(--panel-lime);
+    color: var(--on-lime);
+  }
+
+  .copy-btn.is-copied svg {
+    display: none;
+  }
+
+  .copy-btn[data-copy-icon][hidden] {
+    display: none;
+  }
+
+  .contact-panel :focus-visible {
+    outline-color: var(--panel-lime);
+  }
+
+  .contact-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 26px;
+    margin-top: 30px;
+    font-size: 15px;
+    font-weight: 550;
+  }
+
+  .contact-socials a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--panel-rule);
+    color: #ffffff;
+    transition:
+      border-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .contact-socials a:hover {
+    border-color: var(--panel-lime);
+    color: var(--panel-lime);
+  }
+
+  .contact-art {
+    justify-self: end;
+    width: 100%;
+    max-width: 250px;
+    text-align: center;
+  }
+
+  .contact-art svg {
+    width: 100%;
+    height: auto;
+  }
+
+  .contact-art p {
+    margin-top: 12px;
+    color: var(--on-panel-muted);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 820px) {
+    .contact-panel {
+      grid-template-columns: 1fr;
+      border-radius: 26px;
+    }
+
+    .contact-art {
+      justify-self: start;
+      max-width: 130px;
+    }
+
+    .contact-art p {
+      display: none;
+    }
+  }
+</style>
+
 <script is:inline>
-  // idempotent: re-called from Base's astro:page-load listener after navigations
-  window.__initContact = function () {
+  (() => {
     const copyBtn = document.getElementById('email-copy');
-    if (!copyBtn) return; // not on a page with the contact section
+    if (!copyBtn) return;
     const label = copyBtn.querySelector('[data-copy-label]');
-    if (!label) return;
     const icon = copyBtn.querySelector('[data-copy-icon]');
+    if (!label) return;
+    const original = label.textContent ?? '';
+    let timer;
 
     const copy = async () => {
       const email = copyBtn.getAttribute('data-email') || '';
       let copied = false;
+
       try {
         await navigator.clipboard.writeText(email);
         copied = true;
       } catch {
-        // clipboard API unavailable (permissions/insecure context): legacy fallback
         const ta = document.createElement('textarea');
         ta.value = email;
         ta.style.position = 'fixed';
         ta.style.opacity = '0';
         document.body.appendChild(ta);
         ta.select();
-        // execCommand is deprecated, but it is the standard legacy fallback here
         try {
           copied = /** @type {any} */ (document).execCommand('copy');
         } catch {
@@ -98,26 +298,25 @@ import { profile } from '../data/profile';
         }
         ta.remove();
       }
+
       if (!copied) {
-        // last resort: hand off to the mail client
         window.location.href = `mailto:${email}`;
         return;
       }
-      const original = label.textContent;
-      label.textContent = 'copied to clipboard';
-      icon?.classList.add('hidden');
-      window.setTimeout(() => {
+
+      window.clearTimeout(timer);
+      label.textContent = 'Copied to clipboard';
+      copyBtn.classList.add('is-copied');
+      copyBtn.setAttribute('aria-label', 'Email address copied');
+      icon?.setAttribute('hidden', '');
+      timer = window.setTimeout(() => {
         label.textContent = original;
-        icon?.classList.remove('hidden');
-      }, 1600);
+        copyBtn.classList.remove('is-copied');
+        copyBtn.setAttribute('aria-label', 'Copy email address');
+        icon?.removeAttribute('hidden');
+      }, 1800);
     };
 
-    copyBtn.onclick = copy;
-    copyBtn.onkeydown = (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        copy();
-      }
-    };
-  };
+    copyBtn.addEventListener('click', copy);
+  })();
 </script>

@@ -4,61 +4,255 @@ import { profile } from '../data/profile';
 
 const facts = [
   {
-    term: 'education',
+    term: 'Education',
     value: profile.education.degree,
     sub: `${profile.education.school} · ${profile.education.period}`,
   },
-  { term: 'focus', value: 'AI systems · ML · backend · computer vision · healthcare ai' },
-  { term: 'currently', value: 'building RAG apps & backend services' },
-  { term: 'based in', value: profile.location },
+  {
+    term: 'Focus',
+    value: 'NLP · computer vision · healthcare AI',
+    sub: 'Backend systems underneath.',
+  },
+  {
+    term: 'Currently',
+    value: 'Building RAG apps & backend services',
+    sub: 'And studying the maths behind the models.',
+  },
+  {
+    term: 'Based in',
+    value: profile.location,
+    sub: 'Working with teams anywhere.',
+  },
 ];
 ---
 
-<section id="about" class="mx-auto w-full max-w-5xl px-6 py-20">
-  <SectionHeading title="About" />
+<section id="about" class="section about">
+  <div class="wrap">
+    <SectionHeading
+      kicker="02 — About"
+      note="A computer scientist who likes the whiteboard as much as the terminal. I want to know why a model works, then make it useful."
+    >
+      Curiosity, made <em>useful.</em>
+    </SectionHeading>
 
-  <div class="grid gap-12 lg:grid-cols-[1.5fr_1fr]">
-    <div data-reveal class="space-y-5 text-base leading-relaxed text-ink-2">
-      <p>
-        I'm a Computer Science graduate from the {profile.education.school}, driven by a curiosity
-        about how intelligent systems work, from the mathematical foundations of machine learning
-        to the engineering behind real-world AI applications.
-      </p>
-      <p>
-        My interests lie at the intersection of{' '}
-        <strong class="font-medium text-ink">AI research, machine learning, and software
-        engineering</strong>, particularly in Natural Language Processing (NLP), Computer Vision,
-        Healthcare AI, and Medical Imaging. I'm fascinated by how models learn, process
-        information, and interpret complex data, and by the research that pushes these
-        capabilities forward.
-      </p>
-      <p>
-        My work spans developing deep learning models in PyTorch, building LLM-powered
-        applications and retrieval pipelines, and engineering backend systems. I enjoy moving
-        beyond high-level abstractions to understand the underlying mechanisms, from
-        backpropagation and attention to model architectures, optimization, and data pipelines.
-      </p>
-      <p>
-        I'm interested in bridging the gap between research and engineering by investigating new
-        ideas, experimenting with models, and building intelligent systems that are technically
-        rigorous, reliable, and useful in solving real-world problems.
-      </p>
+    <div class="about-grid">
+      <div class="about-lead">
+        <p class="about-statement">
+          Research asks <em class="serif">why</em>.<br />
+          Engineering asks <em class="serif">what if</em>.<br />
+          I work <span class="about-mark">in between.</span>
+        </p>
+        <p class="about-tags">AI research <span>×</span> ML systems <span>×</span> backend engineering</p>
+      </div>
+
+      <div class="about-body">
+        <p class="about-intro">
+          I'm a Computer Science graduate from the {profile.education.school}, driven by a
+          curiosity about how intelligent systems work, from the mathematical foundations of
+          machine learning to the engineering behind real-world AI applications.
+        </p>
+        <p>
+          My interests sit at the intersection of <strong>AI research, machine learning, and
+          software engineering</strong>, especially Natural Language Processing (NLP), Computer
+          Vision, Healthcare AI, and Medical Imaging. I'm fascinated by how models learn, process
+          information, and interpret complex data, and by the research that pushes these
+          capabilities forward.
+        </p>
+        <p>
+          My work spans developing deep learning models in PyTorch, building LLM-powered
+          applications and retrieval pipelines, and engineering backend systems. I like moving
+          beyond high-level abstractions to understand the underlying mechanisms, from
+          backpropagation and attention to model architectures, optimisation, and data pipelines.
+        </p>
+        <p>
+          The goal is to bridge research and engineering: investigate new ideas, test them in
+          working systems, and make intelligent software that is rigorous, reliable, and useful
+          for real problems.
+        </p>
+      </div>
     </div>
 
-    <aside data-reveal style="--reveal-i: 1" class="h-fit border-l-2 border-line pl-6">
-      <dl class="space-y-6">
-        {
-          facts.map((fact) => (
-            <div>
-              <dt class="font-mono text-[11px] uppercase tracking-[0.15em] text-ink-3">
-                {fact.term}
-              </dt>
-              <dd class="mt-1 text-sm font-medium text-ink">{fact.value}</dd>
-              {fact.sub && <dd class="mt-0.5 text-sm text-ink-2">{fact.sub}</dd>}
-            </div>
-          ))
-        }
-      </dl>
-    </aside>
+    <dl class="fact-strip">
+      {
+        facts.map((fact) => (
+          <div class="fact">
+            <dt>{fact.term}</dt>
+            <dd class="fact-value">{fact.value}</dd>
+            <dd class="fact-sub">{fact.sub}</dd>
+          </div>
+        ))
+      }
+    </dl>
   </div>
 </section>
+
+<style>
+  .about-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+    gap: clamp(36px, 7vw, 104px);
+    align-items: start;
+  }
+
+  .about-statement {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.55vw, 3.35rem);
+    font-weight: 550;
+    line-height: 1.06;
+    letter-spacing: -0.042em;
+    text-wrap: balance;
+  }
+
+  .about-statement em {
+    color: var(--accent);
+    font-size: 1.12em;
+    line-height: 0.8;
+  }
+
+  .about-mark {
+    display: inline-block;
+    padding-inline: 0.06em;
+    color: var(--ink);
+    background-image: linear-gradient(
+      transparent 64%,
+      var(--lime) 64%,
+      var(--lime) 94%,
+      transparent 94%
+    );
+  }
+
+  :global(html.dark) .about-mark {
+    padding: 0 0.07em 0.03em;
+    border-radius: 3px;
+    background: var(--lime);
+    color: #10131a;
+  }
+
+  .about-tags {
+    display: inline-block;
+    margin-top: 28px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule-strong);
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.7;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .about-tags span {
+    color: var(--accent);
+  }
+
+  .about-body {
+    max-width: 60ch;
+    color: var(--ink-2);
+    font-size: 1.02rem;
+    line-height: 1.76;
+  }
+
+  .about-body p + p {
+    margin-top: 1.15em;
+  }
+
+  .about-body .about-intro {
+    color: var(--ink);
+    font-size: clamp(1.1rem, 1.45vw, 1.25rem);
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: -0.012em;
+  }
+
+  .about-body strong {
+    color: var(--ink);
+    font-weight: 650;
+  }
+
+  .fact-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-top: clamp(48px, 6vw, 80px);
+    border-top: 1px solid var(--rule-strong);
+  }
+
+  .fact {
+    padding: 22px 26px 0 0;
+  }
+
+  .fact + .fact {
+    padding-left: 26px;
+    border-left: 1px solid var(--rule);
+  }
+
+  .fact dt {
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .fact-value {
+    margin-top: 10px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  .fact-sub {
+    margin-top: 5px;
+    color: var(--ink-2);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+
+  @media (max-width: 960px) {
+    .about-grid {
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    .fact-strip {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 0;
+    }
+
+    .fact:nth-child(3) {
+      padding-left: 0;
+      border-left: 0;
+    }
+
+    .fact:nth-child(n + 3) {
+      margin-top: 10px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .fact-strip {
+      grid-template-columns: 1fr;
+    }
+
+    .fact,
+    .fact + .fact {
+      padding: 20px 0 22px;
+      border-left: 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .fact:nth-child(n + 3) {
+      margin-top: 0;
+    }
+
+    .fact:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+  }
+</style>

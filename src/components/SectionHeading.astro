@@ -1,11 +1,14 @@
 ---
 interface Props {
-  title: string;
+  kicker: string;
+  note?: string;
 }
-const { title } = Astro.props;
+
+const { kicker, note } = Astro.props;
 ---
 
-<!-- plain-language section heading: no numbering, no floating meta note -->
-<div data-reveal class="mb-10 border-t border-line pt-8">
-  <h2 class="font-display text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h2>
+<div class="section-head">
+  <p class="section-kicker">{kicker}</p>
+  <h2 class="section-title"><slot /></h2>
+  {note && <p class="section-note">{note}</p>}
 </div>

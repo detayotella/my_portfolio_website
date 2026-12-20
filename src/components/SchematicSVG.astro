@@ -1,8 +1,8 @@
 ---
 /**
- * Hand-drawn technical schematic (SVG) of the retrieval-augmented generation
- * pipeline, used in the featured project block and the LangChain case study.
- * Pure SVG + CSS variables so it follows the light/dark theme automatically.
+ * Technical schematic of the retrieval-augmented generation pipeline.
+ * Used in the featured project block and the LangChain case study.
+ * Colours follow CSS custom properties, so it adapts to both themes.
  */
 interface Props {
   variant: 'rag';
@@ -12,97 +12,195 @@ interface Props {
 const { variant, caption } = Astro.props;
 
 const title =
-  'The retrieval-augmented generation pipeline: indexing (documents, loading, splitting, embeddings, vector store) and query time (retrieval, context, LLM, grounded response).';
+  'The retrieval-augmented generation pipeline: indexing (documents, chunks, embeddings, vector store) and query time (question, retrieval, context, answer with sources).';
+
+const indexing = [
+  { x: 14, title: 'Documents', sub: 'PDF files', hot: false },
+  { x: 148, title: 'Chunks', sub: 'load + split', hot: false },
+  { x: 282, title: 'Embeddings', sub: 'MiniLM vectors', hot: false },
+  { x: 416, title: 'Vector store', sub: 'Chroma', hot: true },
+];
+
+const querying = [
+  { x: 14, title: 'Question', sub: 'user asks', hot: false },
+  { x: 148, title: 'Retrieve', sub: 'top-k + MMR', hot: false },
+  { x: 282, title: 'Context', sub: 'prompt assembly', hot: false },
+  { x: 416, title: 'Answer', sub: 'with sources', hot: true },
+];
 ---
 
-<figure>
-  <svg
-    viewBox="0 0 560 240"
-    class="h-auto w-full"
-    role="img"
-    style="font-family: var(--font-mono);"
-  >
-    <title>{title}</title>
-    <defs>
-      <marker id={`${variant}-arrow`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3, #79716b)"></path>
-      </marker>
-      <marker id={`${variant}-arrow-accent`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-        <path d="M0,0 L10,5 L0,10 z" fill="var(--accent, #ea580c)"></path>
-      </marker>
-    </defs>
+<figure class="schematic">
+  <div class="schematic__frame">
+    <svg
+      viewBox="0 0 560 224"
+      role="img"
+      aria-label={title}
+      style="font-family: var(--font-mono);"
+    >
+      <defs>
+        <marker
+          id={`${variant}-arrow`}
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="5"
+          markerHeight="5"
+          orient="auto-start-reverse"
+        >
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--ink-3)"></path>
+        </marker>
+        <marker
+          id={`${variant}-arrow-accent`}
+          viewBox="0 0 10 10"
+          refX="8.5"
+          refY="5"
+          markerWidth="5"
+          markerHeight="5"
+          orient="auto-start-reverse"
+        >
+          <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"></path>
+        </marker>
+      </defs>
 
-    <g stroke-width="1">
-      <text x="20" y="16" font-size="8.5" fill="var(--ink-3, #79716b)">indexing time</text>
-      <text x="20" y="140" font-size="8.5" fill="var(--ink-3, #79716b)">query time</text>
+      {/* lane labels */}
+      <text x="14" y="16" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="var(--ink-3)">INDEXING TIME</text>
+      <text x="14" y="124" font-size="10.5" font-weight="600" letter-spacing="1.4" fill="var(--ink-3)">QUERY TIME</text>
 
-      {/* top row: ingestion */}
-      <rect x="20" y="28" width="88" height="48" rx="3" fill="var(--surface, #fff)" stroke="var(--line-strong, #d5d2cf)" />
-      <text x="64" y="48" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink, #1c1917)">documents</text>
-      <text x="64" y="63" text-anchor="middle" font-size="8.5" fill="var(--ink-3, #79716b)">pdf files</text>
+      {/* indexing lane */}
+      {
+        indexing.map((box) => (
+          <g>
+            <rect
+              x={box.x}
+              y="26"
+              width="120"
+              height="56"
+              rx="5"
+              fill={box.hot ? 'var(--accent)' : 'var(--surface)'}
+              stroke={box.hot ? 'var(--accent)' : 'var(--line-strong)'}
+              stroke-width="1.3"
+            />
+            <text
+              x={box.x + 60}
+              y="50"
+              text-anchor="middle"
+              font-size="15"
+              font-weight="600"
+              fill={box.hot ? 'var(--on-accent)' : 'var(--ink)'}
+            >
+              {box.title}
+            </text>
+            <text
+              x={box.x + 60}
+              y="68"
+              text-anchor="middle"
+              font-size="11.5"
+              fill={box.hot ? 'var(--on-accent)' : 'var(--ink-3)'}
+            >
+              {box.sub}
+            </text>
+          </g>
+        ))
+      }
 
-      <rect x="128" y="28" width="88" height="48" rx="3" fill="var(--surface, #fff)" stroke="var(--line-strong, #d5d2cf)" />
-      <text x="172" y="48" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink, #1c1917)">load</text>
-      <text x="172" y="63" text-anchor="middle" font-size="8.5" fill="var(--ink-3, #79716b)">langchain loaders</text>
+      {/* indexing arrows */}
+      <g stroke="var(--ink-3)" stroke-width="1.5" fill="none">
+        <line x1="134" y1="54" x2="145" y2="54" marker-end={`url(#${variant}-arrow)`}></line>
+        <line x1="268" y1="54" x2="279" y2="54" marker-end={`url(#${variant}-arrow)`}></line>
+        <line x1="402" y1="54" x2="413" y2="54" marker-end={`url(#${variant}-arrow)`}></line>
+      </g>
 
-      <rect x="236" y="28" width="88" height="48" rx="3" fill="var(--surface, #fff)" stroke="var(--line-strong, #d5d2cf)" />
-      <text x="280" y="48" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink, #1c1917)">split</text>
-      <text x="280" y="63" text-anchor="middle" font-size="8.5" fill="var(--ink-3, #79716b)">pdf → chunks</text>
-
-      <rect x="344" y="28" width="88" height="48" rx="3" fill="var(--surface, #fff)" stroke="var(--line-strong, #d5d2cf)" />
-      <text x="388" y="48" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink, #1c1917)">embed</text>
-      <text x="388" y="63" text-anchor="middle" font-size="8.5" fill="var(--ink-3, #79716b)">sentence-transformers</text>
-
-      <rect x="452" y="28" width="88" height="48" rx="3" fill="var(--accent-soft, #ffedd5)" stroke="var(--accent, #ea580c)" />
-      <text x="496" y="48" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--accent-text, #9a3412)">vector store</text>
-      <text x="496" y="63" text-anchor="middle" font-size="8.5" fill="var(--ink-2, #57534e)">chroma</text>
-
-      <line x1="108" y1="52" x2="124" y2="52" stroke="var(--ink-3, #79716b)" marker-end="url(#rag-arrow)" />
-      <line x1="216" y1="52" x2="232" y2="52" stroke="var(--ink-3, #79716b)" marker-end="url(#rag-arrow)" />
-      <line x1="324" y1="52" x2="340" y2="52" stroke="var(--ink-3, #79716b)" marker-end="url(#rag-arrow)" />
-      <line x1="432" y1="52" x2="448" y2="52" stroke="var(--ink-3, #79716b)" marker-end="url(#rag-arrow)" />
-
-      {/* vector store → retrieve */}
+      {/* vector store to retrieve */}
       <path
-        d="M 496,76 V 112 Q 496,120 488,120 H 180 Q 172,120 172,128 V 142"
+        d="M 476 82 V 97 Q 476 104 469 104 H 215 Q 208 104 208 111 V 130"
         fill="none"
-        stroke="var(--accent, #ea580c)"
-        marker-end="url(#rag-arrow-accent)"
-      />
-      <text x="340" y="113" text-anchor="middle" font-size="8.5" fill="var(--ink-3, #79716b)">top-k</text>
+        stroke="var(--accent)"
+        stroke-width="1.8"
+        marker-end={`url(#${variant}-arrow-accent)`}
+      ></path>
+      <rect x="302" y="94" width="66" height="20" rx="3" fill="var(--surface)"></rect>
+      <text x="335" y="108" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--accent)">top-k</text>
 
-      {/* bottom row: query */}
-      <rect x="20" y="148" width="88" height="48" rx="3" fill="var(--surface, #fff)" stroke="var(--line-strong, #d5d2cf)" />
-      <text x="64" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink, #1c1917)">query</text>
-      <text x="64" y="183" text-anchor="middle" font-size="8.5" fill="var(--ink-3, #79716b)">user question</text>
+      {/* query lane */}
+      {
+        querying.map((box) => (
+          <g>
+            <rect
+              x={box.x}
+              y="134"
+              width="120"
+              height="56"
+              rx="5"
+              fill={box.hot ? 'var(--accent)' : 'var(--surface)'}
+              stroke={box.hot ? 'var(--accent)' : 'var(--line-strong)'}
+              stroke-width="1.3"
+            />
+            <text
+              x={box.x + 60}
+              y="158"
+              text-anchor="middle"
+              font-size="15"
+              font-weight="600"
+              fill={box.hot ? 'var(--on-accent)' : 'var(--ink)'}
+            >
+              {box.title}
+            </text>
+            <text
+              x={box.x + 60}
+              y="176"
+              text-anchor="middle"
+              font-size="11.5"
+              fill={box.hot ? 'var(--on-accent)' : 'var(--ink-3)'}
+            >
+              {box.sub}
+            </text>
+          </g>
+        ))
+      }
 
-      <rect x="128" y="148" width="88" height="48" rx="3" fill="var(--accent-soft, #ffedd5)" stroke="var(--accent, #ea580c)" />
-      <text x="172" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--accent-text, #9a3412)">retrieve</text>
-      <text x="172" y="183" text-anchor="middle" font-size="8.5" fill="var(--ink-2, #57534e)">mmr retrieval</text>
+      {/* query arrows */}
+      <g stroke="var(--ink-3)" stroke-width="1.5" fill="none">
+        <line x1="134" y1="162" x2="145" y2="162" marker-end={`url(#${variant}-arrow)`}></line>
+        <line x1="268" y1="162" x2="279" y2="162" marker-end={`url(#${variant}-arrow)`}></line>
+        <line x1="402" y1="162" x2="413" y2="162" marker-end={`url(#${variant}-arrow)`}></line>
+      </g>
 
-      <rect x="236" y="148" width="88" height="48" rx="3" fill="var(--surface, #fff)" stroke="var(--line-strong, #d5d2cf)" />
-      <text x="280" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink, #1c1917)">context</text>
-      <text x="280" y="183" text-anchor="middle" font-size="8.5" fill="var(--ink-3, #79716b)">prompt assembly</text>
-
-      <rect x="344" y="148" width="88" height="48" rx="3" fill="var(--surface, #fff)" stroke="var(--line-strong, #d5d2cf)" />
-      <text x="388" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink, #1c1917)">llm</text>
-      <text x="388" y="183" text-anchor="middle" font-size="8.5" fill="var(--ink-3, #79716b)">groq · gemini</text>
-
-      <rect x="452" y="148" width="88" height="48" rx="3" fill="var(--surface, #fff)" stroke="var(--line-strong, #d5d2cf)" />
-      <text x="496" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink, #1c1917)">response</text>
-      <text x="496" y="183" text-anchor="middle" font-size="8.5" fill="var(--ink-3, #79716b)">grounded answer</text>
-
-      <line x1="108" y1="172" x2="124" y2="172" stroke="var(--ink-3, #79716b)" marker-end="url(#rag-arrow)" />
-      <line x1="216" y1="172" x2="232" y2="172" stroke="var(--ink-3, #79716b)" marker-end="url(#rag-arrow)" />
-      <line x1="324" y1="172" x2="340" y2="172" stroke="var(--ink-3, #79716b)" marker-end="url(#rag-arrow)" />
-      <line x1="432" y1="172" x2="448" y2="172" stroke="var(--ink-3, #79716b)" marker-end="url(#rag-arrow)" />
-    </g>
-  </svg>
+      {/* footer */}
+      <line x1="14" y1="204" x2="546" y2="204" stroke="var(--line-strong)" stroke-width="1" opacity="0.5"></line>
+      <text x="14" y="218" font-size="10" font-weight="600" letter-spacing="1.2" fill="var(--ink-3)">RAG PIPELINE</text>
+      <text x="546" y="218" text-anchor="end" font-size="10" letter-spacing="1.2" fill="var(--ink-3)">FIG. 01</text>
+    </svg>
+  </div>
   {
     caption && (
-      <figcaption class="mt-3 font-mono text-[11px] leading-relaxed text-ink-3">
+      <figcaption class="schematic__caption">
         {caption}
       </figcaption>
     )
   }
 </figure>
+
+<style>
+  .schematic {
+    margin: 0;
+  }
+
+  .schematic__frame {
+    padding: 10px 8px 4px;
+    border-radius: 12px;
+  }
+
+  .schematic__frame svg {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .schematic__caption {
+    margin-top: 14px;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.65;
+  }
+</style>

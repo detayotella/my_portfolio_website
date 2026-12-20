@@ -15,45 +15,60 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'sh
   description="Short technical notes on retrieval systems, machine learning, and backend engineering, written while learning in public."
 >
   <SiteHeader />
-  <main id="main" class="mx-auto w-full max-w-3xl px-6 pt-28 sm:pt-32">
-    <nav class="font-mono text-xs text-ink-3" aria-label="Breadcrumb">
-      <a href="/#writing" class="transition-colors duration-150 ease-out hover:text-ink">~/writing</a>
-    </nav>
+  <main id="main" class="page-main">
+    <div class="wrap">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a>
+        <span aria-hidden="true">/</span>
+        <span>Writing</span>
+      </nav>
 
-    <header class="mt-8">
-      <h1 class="font-display text-3xl font-semibold tracking-tight sm:text-4xl">Writing</h1>
-      <p class="mt-4 max-w-xl text-base leading-relaxed text-ink-2">
-        Short technical notes on what I'm learning and building: retrieval systems, machine
-        learning mechanics, and backend engineering. Written to think clearly, published to think
-        in public.
-      </p>
-    </header>
+      <header class="page-head">
+        <p class="eyebrow">Notes · {posts.length} entries</p>
+        <h1>Writing, in <em>public.</em></h1>
+        <p class="page-lede">
+          Short technical notes on what I'm learning and building: retrieval systems, machine
+          learning mechanics, and backend engineering. Written to think clearly, published to
+          think in public.
+        </p>
+      </header>
 
-    <div class="mt-12 divide-y divide-line border-t border-line">
-      {
-        posts.map((post) => (
-          <article class="group relative grid gap-2 py-7 sm:grid-cols-[9rem_1fr] sm:gap-8">
-            <p class="font-mono text-xs leading-6 text-ink-3">
-              {dateFormat.format(post.data.pubDate)}
-            </p>
-            <div>
-              <h2 class="font-display text-lg font-semibold tracking-tight">
-                <a
-                  href={`/writing/${post.id}/`}
-                  class="transition-colors duration-150 ease-out after:absolute after:inset-0 group-hover:text-accent-text"
-                >
-                  {post.data.title}
-                </a>
-              </h2>
-              <p class="mt-1.5 text-sm leading-relaxed text-ink-2">{post.data.description}</p>
-              {post.data.tags.length > 0 && (
-                <p class="mt-2 font-mono text-[11px] text-ink-3">{post.data.tags.join(', ')}</p>
-              )}
-            </div>
-          </article>
-        ))
-      }
+      <div class="writing-list writing-page">
+        {
+          posts.map((post, i) => (
+            <article class="writing-row">
+              <div class="writing-row__date">
+                <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                <time datetime={post.data.pubDate.toISOString()}>
+                  {dateFormat.format(post.data.pubDate)}
+                </time>
+              </div>
+              <div>
+                <h2 class="writing-row__title">
+                  <a href={`/writing/${post.id}/`}>{post.data.title}</a>
+                </h2>
+                <p class="writing-row__desc">{post.data.description}</p>
+                {post.data.tags.length > 0 && (
+                  <p class="writing-row__tags">{post.data.tags.join(' · ')}</p>
+                )}
+              </div>
+              <span class="writing-row__arrow" aria-hidden="true">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M4 10h11M11 5l5 5-5 5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+            </article>
+          ))
+        }
+      </div>
     </div>
   </main>
   <SiteFooter />
 </Base>
+
+<style>
+  .writing-page {
+    margin-top: 0;
+    border-top: 0;
+  }
+</style>
